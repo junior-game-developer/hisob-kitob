@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hisobim — Xarajatlar daftari</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#182033;--muted:#788197;--line:#e8ebf2;--accent:#635bff;--accent2:#8b85ff;--soft:#f0efff;--green:#159b72;--red:#e15b68;--shadow:0 12px 35px #26345b0d}
+[data-theme="dark"]{--bg:#10131c;--panel:#191e2b;--text:#f1f3fa;--muted:#9ba4b8;--line:#2a3142;--accent:#8b83ff;--accent2:#aaa5ff;--soft:#292743;--green:#47c99a;--red:#ff7b86;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+button,input,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:30px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#a39dff);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 8px 20px #635bff35}
+h1{font-size:23px;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.actions{display:flex;gap:9px}.iconbtn,.langbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 13px}
+.hero{display:flex;justify-content:space-between;align-items:end;margin:25px 0 18px;gap:15px}.hero h2{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.periods{display:flex;gap:5px;background:var(--panel);border:1px solid var(--line);padding:5px;border-radius:13px}
+.periods button{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:9px;font-size:13px}.periods button.active{background:var(--soft);color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}
+.total-card{background:linear-gradient(125deg,#5c54f3,#8a83ff);color:white;border:0;position:relative;overflow:hidden;min-height:174px}
+.total-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;right:-50px;top:-105px;box-shadow:0 0 0 25px #ffffff0c,0 0 0 50px #ffffff09}
+.eyebrow{font-size:13px;opacity:.83}.total{font-size:35px;font-weight:800;letter-spacing:-1px;margin:13px 0 5px;position:relative;z-index:1}.total-note{font-size:12px;opacity:.8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:19px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:22px;font-weight:750;margin-top:9px}.stat-icon{float:right;font-size:19px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.section-head h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.content{display:grid;grid-template-columns:1.15fr .85fr;gap:17px;margin-top:17px}
+.add-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:12px 12px;border-radius:11px;outline:none;min-width:0}.field input:focus,.field select:focus{border-color:var(--accent)}
+.addbtn{grid-column:1/-1;border:0;background:var(--accent);color:white;padding:13px;border-radius:12px;font-weight:700;margin-top:3px}.addbtn:hover{filter:brightness(1.08)}
+.transactions{margin-top:17px}.tx{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border-bottom:0}.tx-icon{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:19px;flex-shrink:0}.tx-main{flex:1;min-width:0}.tx-name{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-meta{font-size:11px;color:var(--muted);margin-top:4px}.tx-amount{text-align:right;font-size:14px;font-weight:750;white-space:nowrap}.delete{border:0;background:transparent;color:var(--muted);font-size:17px;padding:5px;margin-left:5px}.delete:hover{color:var(--red)}
+.empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}.empty b{display:block;font-size:28px;margin-bottom:7px}
+.category-row{display:flex;align-items:center;gap:10px;margin:16px 0}.cat-name{font-size:13px;flex:1}.bar{height:7px;background:var(--line);border-radius:20px;overflow:hidden;flex:1.3}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px}.cat-sum{font-size:12px;font-weight:700;white-space:nowrap}
+.currency-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:760px){
+.wrap{width:100%;padding:16px 12px 34px}
+header{margin-bottom:20px;align-items:center}
+.brand{gap:9px}.logo{width:42px;height:42px;border-radius:13px}
+h1{font-size:20px}.sub{font-size:11px}
+.grid,.content{grid-template-columns:1fr;gap:12px}
+.hero{align-items:stretch;flex-direction:column;margin:18px 0 14px;gap:13px}
+.hero h2{font-size:24px}.periods{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.periods button{padding:10px 3px;font-size:12px}
+.total-card{min-height:150px;padding:19px}.total{font-size:30px}
+.stats{gap:10px}.stat{padding:15px;border-radius:15px}.stat-value{font-size:18px;overflow-wrap:anywhere}
+.card{padding:17px;border-radius:16px}
+.add-form{grid-template-columns:1fr 1fr;gap:10px}
+.field input,.field select{padding:13px 11px;font-size:16px;min-height:46px}
+.addbtn{min-height:48px}
+.tx{gap:9px}.tx-icon{width:38px;height:38px}.tx-name{font-size:13px}.tx-amount{font-size:12px}
+.delete{padding:8px;font-size:20px}
+}
+@media(max-width:420px){
+.wrap{padding-left:10px;padding-right:10px}
+.actions{gap:6px}.iconbtn,.langbtn{padding:9px 11px}
+.add-form{grid-template-columns:1fr}
+.field.full,.addbtn{grid-column:1}
+.stats{grid-template-columns:1fr 1fr}
+.total{font-size:27px}
+.section-head h3{font-size:15px}
+.category-row{gap:7px}.cat-name{font-size:12px}.cat-sum{font-size:11px}
+}
+@media(max-width:390px){.actions{gap:5px}.iconbtn,.langbtn{padding:9px}.add-form{grid-template-columns:1fr}.field.full,.addbtn{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><div class="logo">₸</div><div><h1>Hisobim</h1><div class="sub" data-i="subtitle">Shaxsiy xarajatlar daftari</div></div></div>
+ <div class="actions"><button class="langbtn" id="langBtn">UZ</button><button class="iconbtn" id="themeBtn" aria-label="Theme">☾</button></div>
+</header>
+<section class="hero">
+ <div><h2 data-i="overview">Xarajatlarim</h2><p data-i="overviewSub">Pulingiz qayerga ketayotganini kuzating</p></div>
+ <div class="periods" role="group"><button class="active" data-period="week" data-i="week">Hafta</button><button data-period="month" data-i="month">Oy</button><button data-period="year" data-i="year">Yil</button><button data-period="all" data-i="all">Hammasi</button></div>
+</section>
+<section class="grid">
+ <div class="card total-card"><div class="eyebrow" data-i="totalSpent">Jami xarajat</div><div class="total" id="total">0 UZS</div><div class="total-note" id="periodLabel">—</div></div>
+ <div class="stats">
+  <div class="card stat"><span class="stat-icon">🧾</span><div class="stat-label" data-i="count">Xaridlar soni</div><div class="stat-value" id="count">0</div></div>
+  <div class="card stat"><span class="stat-icon">🛍️</span><div class="stat-label" data-i="average">O‘rtacha xarid</div><div class="stat-value" id="average">0</div></div>
+ </div>
+</section>
+<section class="content">
+ <div>
+  <div class="card">
+   <div class="section-head"><h3 data-i="addTitle">＋ Xarajat qo‘shish</h3><span class="muted" data-i="quick">Oddiy va tez</span></div>
+   <form class="add-form" id="expenseForm">
+    <div class="field full"><label for="item" data-i="what">Nima sotib oldingiz?</label><input id="item" required maxlength="70" placeholder="Masalan: Tushlik, daftar..." data-ph="itemPh"></div>
+    <div class="field"><label for="amount" data-i="amount">Narxi</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="0"></div>
+    <div class="field"><label for="currency" data-i="currency">Valyuta</label><select id="currency"><option>UZS</option><option>USD</option><option>EUR</option><option>RUB</option></select></div>
+    <div class="field"><label for="category" data-i="category">Kategoriya <span id="autoHint" style="color:var(--accent);font-weight:500">· avtomatik aniqlanadi</span></label><select id="category"><option value="food" data-i="food">🍔 Ovqat</option><option value="transport" data-i="transport">🚕 Transport</option><option value="shopping" data-i="shopping">🛒 Xarid</option><option value="study" data-i="study">📚 O‘qish</option><option value="entertainment" data-i="entertainment">🎮 Ko‘ngilochar</option><option value="other" data-i="other">📦 Boshqa</option></select></div>
+    <div class="field"><label for="date" data-i="date">Sana</label><input id="date" type="date" required></div>
+    <button class="addbtn" type="submit" data-i="save">+ Saqlash</button>
+   </form>
+  </div>
+  <div class="card transactions">
+   <div class="section-head"><h3 data-i="history">Xarajatlar tarixi</h3><span class="muted" id="txCount">0</span></div>
+   <div id="transactionList"><div class="empty"><b>🧾</b><span data-i="empty">Hozircha xarajat yo‘q. Birinchi xaridingizni kiriting.</span></div></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="section-head"><h3 data-i="categories">Kategoriyalar bo‘yicha</h3><span class="muted" id="catPeriod">—</span></div>
+  <div id="categoryList" class="empty"><b>📊</b><span data-i="noStats">Ma’lumotlar kiritilgach statistika chiqadi.</span></div>
+  <div class="currency-note" data-i="currencyNote">Har bir valyuta alohida hisoblanadi. Valyutalar avtomatik almashtirilmaydi.</div>
+ </div>
+</section>
+<footer data-i="footer">Ma’lumotlaringiz faqat shu qurilmada saqlanadi.</footer>
+</div>
+<script>
+const translations={
+uz:{subtitle:"Shaxsiy xarajatlar daftari",overview:"Xarajatlarim",overviewSub:"Pulingiz qayerga ketayotganini kuzating",week:"Hafta",month:"Oy",year:"Yil",all:"Hammasi",totalSpent:"Jami xarajat",count:"Xaridlar soni",average:"O‘rtacha xarid",addTitle:"＋ Xarajat qo‘shish",quick:"Oddiy va tez",what:"Nima sotib oldingiz?",itemPh:"Masalan: Tushlik, daftar...",amount:"Narxi",currency:"Valyuta",category:"Kategoriya",food:"🍔 Ovqat",transport:"🚕 Transport",shopping:"🛒 Xarid",study:"📚 O‘qish",entertainment:"🎮 Ko‘ngilochar",other:"📦 Boshqa",date:"Sana",save:"+ Saqlash",history:"Xarajatlar tarixi",empty:"Hozircha xarajat yo‘q. Birinchi xaridingizni kiriting.",categories:"Kategoriyalar bo‘yicha",noStats:"Ma’lumotlar kiritilgach statistika chiqadi.",currencyNote:"Har bir valyuta alohida hisoblanadi. Valyutalar avtomatik almashtirilmaydi.",footer:"Ma’lumotlaringiz faqat shu qurilmada saqlanadi.",thisWeek:"Shu hafta",thisMonth:"Shu oy",thisYear:"Shu yil",allTime:"Barcha vaqt",deleted:"O‘chirildi",confirm:"Bu xarajatni o‘chirmoqchimisiz?",none:"—",items:"ta",avg:"O‘rtacha",autoHint:"· avtomatik aniqlanadi"},
+ru:{subtitle:"Личный дневник расходов",overview:"Мои расходы",overviewSub:"Следите, куда уходят ваши деньги",week:"Неделя",month:"Месяц",year:"Год",all:"Всё время",totalSpent:"Всего потрачено",count:"Количество покупок",average:"Средняя покупка",addTitle:"＋ Добавить расход",quick:"Просто и быстро",what:"Что вы купили?",itemPh:"Например: Обед, тетрадь...",amount:"Сумма",currency:"Валюта",category:"Категория",food:"🍔 Еда",transport:"🚕 Транспорт",shopping:"🛒 Покупки",study:"📚 Учёба",entertainment:"🎮 Развлечения",other:"📦 Другое",date:"Дата",save:"+ Сохранить",history:"История расходов",empty:"Пока расходов нет. Добавьте первую покупку.",categories:"По категориям",noStats:"Статистика появится после добавления данных.",currencyNote:"Каждая валюта считается отдельно. Автоматической конвертации нет.",footer:"Данные хранятся только на этом устройстве.",thisWeek:"Эта неделя",thisMonth:"Этот месяц",thisYear:"Этот год",allTime:"За всё время",deleted:"Удалено",confirm:"Удалить этот расход?",none:"—",items:"шт.",avg:"Среднее",autoHint:"· определяется автоматически"},
+en:{subtitle:"Personal expense tracker",overview:"My expenses",overviewSub:"See where your money goes",week:"Week",month:"Month",year:"Year",all:"All time",totalSpent:"Total spent",count:"Number of purchases",average:"Average purchase",addTitle:"＋ Add an expense",quick:"Simple and quick",what:"What did you buy?",itemPh:"E.g. Lunch, notebook...",amount:"Amount",currency:"Currency",category:"Category",food:"🍔 Food",transport:"🚕 Transport",shopping:"🛒 Shopping",study:"📚 Study",entertainment:"🎮 Entertainment",other:"📦 Other",date:"Date",save:"+ Save",history:"Expense history",empty:"No expenses yet. Add your first purchase.",categories:"By category",noStats:"Statistics will appear after you add data.",currencyNote:"Each currency is calculated separately. No automatic conversion.",footer:"Your data is stored only on this device.",thisWeek:"This week",thisMonth:"This month",thisYear:"This year",allTime:"All time",deleted:"Deleted",confirm:"Delete this expense?",none:"—",items:"items",avg:"Average",autoHint:"· detected automatically"}
+};
+const icons={food:"🍔",transport:"🚕",shopping:"🛒",study:"📚",entertainment:"🎮",other:"📦"};
+let lang=localStorage.getItem("hisobim_lang")||"uz",theme=localStorage.getItem("hisobim_theme")||"light",period="week";
+let expenses=JSON.parse(localStorage.getItem("hisobim_expenses")||"[]");
+const $=id=>document.getElementById(id), t=k=>translations[lang][k]||k;
+const today=new Date();$("date").value=localDate(today);
+function localDate(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function save(){localStorage.setItem("hisobim_expenses",JSON.stringify(expenses))}
+function applyTheme(){document.documentElement.dataset.theme=theme;$("themeBtn").textContent=theme==="dark"?"☀":"☾";localStorage.setItem("hisobim_theme",theme)}
+function applyLang(){document.documentElement.lang=lang;$("langBtn").textContent=lang.toUpperCase();document.querySelectorAll("[data-i]").forEach(el=>{let key=el.dataset.i;if(el.tagName==="OPTION")el.textContent=t(key);else el.textContent=t(key)});document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));$("autoHint").textContent=t("autoHint");render()}
+function startOfWeek(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function inPeriod(date){let d=new Date(date+"T12:00:00"),now=new Date();if(period==="all")return true;if(period==="week")return d>=startOfWeek(now)&&d<=now;if(period==="month")return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();return d.getFullYear()===now.getFullYear()}
+function fmt(n,c){return new Intl.NumberFormat(lang==="uz"?"uz-UZ":lang==="ru"?"ru-RU":"en-US",{maximumFractionDigits:c==="UZS"?0:2}).format(n)+" "+c}
+function amountSummary(list){let sums={};list.forEach(x=>sums[x.currency]=(sums[x.currency]||0)+x.amount);let entries=Object.entries(sums);return entries.length?entries.map(([c,n])=>fmt(n,c)).join(" · "):"0 UZS"}
+function render(){
+ const list=expenses.filter(x=>inPeriod(x.date)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $("total").textContent=amountSummary(list);$("count").textContent=list.length;
+ const avgs={};list.forEach(x=>{avgs[x.currency]??={sum:0,n:0};avgs[x.currency].sum+=x.amount;avgs[x.currency].n++});
+ $("average").textContent=Object.entries(avgs).length?Object.entries(avgs).map(([c,v])=>fmt(v.sum/v.n,c)).join(" · "):"0";
+ const periodNames={week:"thisWeek",month:"thisMonth",year:"thisYear",all:"allTime"};
+ $("periodLabel").textContent=t(periodNames[period]);$("catPeriod").textContent=t(periodNames[period]);$("txCount").textContent=list.length+" "+t("items");
+ $("transactionList").innerHTML="";
+ if(!list.length){$("transactionList").innerHTML=`<div class="empty"><b>🧾</b>${t("empty")}</div>`}
+ list.forEach(x=>{let row=document.createElement("div");row.className="tx";let main=document.createElement("div");main.className="tx-main";let name=document.createElement("div");name.className="tx-name";name.textContent=x.name;let meta=document.createElement("div");meta.className="tx-meta";meta.textContent=t(x.category)+" · "+new Date(x.date+"T12:00:00").toLocaleDateString(lang==="uz"?"uz-UZ":lang==="ru"?"ru-RU":"en-US");main.append(name,meta);let ico=document.createElement("div");ico.className="tx-icon";ico.textContent=icons[x.category];let amount=document.createElement("div");amount.className="tx-amount";amount.textContent="− "+fmt(x.amount,x.currency);let del=document.createElement("button");del.className="delete";del.textContent="×";del.title=t("deleted");del.onclick=()=>{if(confirm(t("confirm"))){expenses=expenses.filter(e=>e.id!==x.id);save();render()}};row.append(ico,main,amount,del);$("transactionList").append(row)});
+ let groups={};list.forEach(x=>{groups[x.category]??={};groups[x.category][x.currency]=(groups[x.category][x.currency]||0)+x.amount});
+ let sums={};Object.values(groups).forEach(o=>Object.entries(o).forEach(([c,n])=>sums[c]=(sums[c]||0)+n));
+ let html="";Object.entries(groups).sort((a,b)=>Object.values(b[1]).reduce((s,n)=>s+n,0)-Object.values(a[1]).reduce((s,n)=>s+n,0)).forEach(([cat,vals])=>{let total=Object.values(vals).reduce((s,n)=>s+n,0),denom=Object.values(sums).reduce((s,n)=>s+n,0),pct=denom?total/denom*100:0;html+=`<div class="category-row"><div class="cat-name">${t(cat)}</div><div class="bar"><span style="width:${pct}%"></span></div><div class="cat-sum">${Object.entries(vals).map(([c,n])=>fmt(n,c)).join("<br>")}</div></div>`});
+ $("categoryList").innerHTML=html||`<div class="empty"><b>📊</b>${t("noStats")}</div>`;
+}
+
+// Xarid nomidan kategoriya aniqlash: internet yoki AI xizmati talab qilinmaydi.
+const categoryKeywords = {
+ food: ["ovqat","tushlik","nonushta","kechki ovqat","non","suv","cola","kola","pepsi","fanta","sharbat","sut","qatiq","go‘sht","gosht","guruch","osh","palov","lavash","burger","pizza","pitssa","somsa","shashlik","meva","sabzavot","kofe","coffee","choy","tea","food","lunch","breakfast","dinner","bread","milk","water","еда","обед","завтрак","ужин","хлеб","молоко","вода","кофе","чай"],
+ transport: ["taksi","taxi","metro","avtobus","bus","yo‘l kira","benzin","dizel","transport","parking","yoqilg‘i","yoqilgi","uber","yandex go","дорога","такси","метро","автобус","бензин"],
+ shopping: ["kiyim","futbolka","shim","krossovka","oyoq kiyim","telefon","quloqchin","naushnik","sichqoncha","mouse","klaviatura","sumka","soat","buyum","market","do‘kon","dokon","shopping","clothes","shoes","phone","headphones","покупка","одежда","обувь","телефон","наушники"],
+ study: ["kitob","daftar","ruchka","qalam","maktab","kurs","dars","o‘quv","oquv","ingliz tili","教材","book","notebook","pen","school","course","учёба","книга","тетрадь","ручка","курс"],
+ entertainment: ["o‘yin","oyin","game","steam","standoff","kino","film","netflix","spotify","musiqa","konsert","playstation","xbox","развлеч","игра","кино","музыка"]
+};
+function detectCategory(value){
+ const text=value.toLocaleLowerCase();
+ let best="other", bestScore=0;
+ for(const [cat,words] of Object.entries(categoryKeywords)){
+  let score=0;
+  for(const word of words){if(text.includes(word.toLocaleLowerCase()))score=Math.max(score,word.length);}
+  if(score>bestScore){best=cat;bestScore=score;}
+ }
+ return best;
+}
+$("item").addEventListener("input",()=>{
+ const detected=detectCategory($("item").value);
+ $("category").value=detected;
+});
+
+$("expenseForm").addEventListener("submit",e=>{e.preventDefault();let name=$("item").value.trim(),amount=Number($("amount").value);if(!name||!Number.isFinite(amount)||amount<=0)return;expenses.push({id:Date.now()+Math.floor(Math.random()*1000),name,amount,currency:$("currency").value,category:$("category").value,date:$("date").value});save();$("item").value="";$("amount").value="";render()});
+document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{period=btn.dataset.period;document.querySelectorAll("[data-period]").forEach(b=>b.classList.toggle("active",b===btn));render()}));
+$("themeBtn").onclick=()=>{theme=theme==="dark"?"light":"dark";applyTheme()};
+$("langBtn").onclick=()=>{lang=lang==="uz"?"ru":lang==="ru"?"en":"uz";localStorage.setItem("hisobim_lang",lang);applyLang()};
+applyTheme();applyLang();
+</script>
+</body>
+</html>
